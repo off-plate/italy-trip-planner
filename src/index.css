@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --sea:#1b6f8c; --sea-deep:#0e4f66; --sand:#f4ede1; --paper:#fbf8f2;
+  --coral:#e2654b; --green:#2f7d54; --gold:#c8973f; --ink:#222018; --muted:#6f6a5f; --line:#e6ddcd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',serif}
+button{font-family:inherit;cursor:pointer}
+.dim{color:var(--muted)}
+
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+/* header */
+.top{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:12px 20px;background:linear-gradient(120deg,var(--sea-deep),var(--sea));color:#fff}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{font-size:1.8rem}
+.brand h1{font-size:1.25rem;line-height:1}
+.brand .sub{font-size:.74rem;color:#cfe6ec}
+.pkgswitch{display:flex;gap:6px;margin-left:auto}
+.pkgbtn{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(255,255,255,.14);
+  color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 13px;font-weight:700;font-size:.85rem;transition:.15s}
+.pkgbtn small{font-weight:500;font-size:.68rem;opacity:.85}
+.pkgbtn.on{border-color:#fff}
+.totalbox{text-align:right}
+.totalbox b{font-family:'Fraunces';font-size:1.3rem;display:block;line-height:1}
+.totalbox span{font-size:.72rem;color:#cfe6ec}
+
+/* tabs */
+.tabs{position:sticky;top:62px;z-index:900;display:flex;gap:4px;padding:8px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:9px}
+.tabs button.on{background:var(--sea);color:#fff}
+.tabs button.ghost{margin-left:auto;color:var(--sea-deep)}
+
+/* PLAN split */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;min-height:0}
+.itin{padding:18px 20px;overflow-y:auto;max-height:calc(100vh - 110px)}
+.mapcol{position:sticky;top:110px;height:calc(100vh - 110px);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.mapwrap{flex:1;min-height:0}
+.maplegend{padding:9px 16px;background:#fff;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+
+.dayfilter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.dayfilter button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:.8rem;font-weight:600;color:var(--sea-deep)}
+.dayfilter button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;transition:.15s}
+.day.focused{border-color:var(--sea);box-shadow:0 6px 24px rgba(27,111,140,.15)}
+.dayhead{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--sand)}
+.daynum{font-family:'Fraunces';font-weight:900;font-size:1.2rem;background:var(--sea);color:#fff;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dayhead h3{font-size:1.02rem}
+.daytag{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.daycost{margin-left:auto;font-weight:700;color:var(--sea-deep);font-size:.92rem}
+.items{list-style:none;padding:6px 14px}
+.items li{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.items li:last-child{border-bottom:none}
+.items li.done{opacity:.5}
+.items li.done .it b{text-decoration:line-through}
+.chk{flex-shrink:0;width:20px;height:20px;border:1.5px solid var(--sea);border-radius:6px;background:#fff;color:var(--sea);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+.ki{flex-shrink:0;width:20px;text-align:center}
+.it{flex:1}
+.it b{font-weight:600;display:block}
+.it em{font-style:normal;color:var(--muted);font-size:.82rem;display:block;margin-top:1px}
+.ic{flex-shrink:0;font-weight:700;color:var(--sea-deep);font-size:.82rem;white-space:nowrap}
+.items li.mine .chk{border-color:var(--gold);color:var(--gold)}
+.rm{background:none;border:none;color:var(--coral);font-size:.85rem;flex-shrink:0}
+.addbtn{margin:4px 14px 14px;background:none;border:1px dashed var(--line);border-radius:9px;padding:8px;width:calc(100% - 28px);color:var(--sea-deep);font-weight:600;font-size:.84rem}
+.addbox{margin:4px 14px 14px}
+.addrow{display:flex;gap:6px}
+.addrow input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem}
+.addrow button{border:none;background:var(--sea);color:#fff;border-radius:8px;padding:8px 12px;font-weight:600;font-size:.82rem}
+.addrow button.ghost{background:var(--sand);color:var(--sea-deep)}
+.result{display:block;width:100%;text-align:left;margin-top:5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:.82rem}
+.result:hover{background:var(--sand)}
+
+/* panes */
+.pane{max-width:760px;margin:0 auto;padding:26px 20px 60px}
+.pane h2{font-size:1.8rem;margin-bottom:6px}
+.pane h3{margin:26px 0 4px;font-size:1.15rem}
+.lead{color:var(--muted);margin-bottom:14px}
+.pkgcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.pkgcard{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px}
+.pkgcard.on{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.pkname{font-family:'Fraunces';font-weight:900;font-size:1.1rem}
+.pkprice{font-family:'Fraunces';font-weight:900;font-size:1.5rem;margin:4px 0}
+.pkprice span{font-family:'Inter';font-size:.7rem;font-weight:600;color:var(--muted)}
+.pktot{font-size:.76rem;color:var(--muted)}
+.pkgcard p{font-size:.8rem;color:var(--muted);margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.tbl td.r{text-align:right;font-weight:600;white-space:nowrap}
+.tbl tr.tot td{font-weight:800;font-family:'Fraunces';border-top:2px solid var(--ink);border-bottom:none}
+
+/* expenses */
+.travelers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.travelers input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;font-weight:600}
+.expform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.expform input,.expform select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem}
+.expform>input:first-child{flex:1;min-width:140px}
+.sharechips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.primary{border:none;background:var(--coral);color:#fff;border-radius:9px;padding:9px 16px;font-weight:700}
+.balgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.balcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.balcard span{font-size:.82rem;color:var(--muted);display:block}
+.balcard b{font-size:.92rem;display:block;margin-top:3px}
+.pos{color:var(--green)}.neg{color:var(--coral)}
+.settle{background:#eef6f0;border:1px solid #cce3d4;border-radius:12px;padding:14px 16px;margin-top:18px}
+.settlerow{padding:5px 0;font-size:.92rem}
+.explist{list-style:none;margin-top:8px}
+.explist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.explist .ec{font-weight:700;color:var(--sea-deep);text-align:right}
+.explist .ec small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+
+@media(max-width:860px){
+  .plan{grid-template-columns:1fr}
+  .mapcol{position:sticky;top:104px;height:42vh;order:-1;border-left:none;border-bottom:1px solid var(--line)}
+  .itin{max-height:none;overflow:visible}
+  .pkgcards,.travelers,.balgrid{grid-template-columns:1fr 1fr}
+  .pkgswitch{order:3;width:100%;margin-left:0}
+  .totalbox{margin-left:auto}
+}
